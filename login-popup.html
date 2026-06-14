@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BG678 - Login Popup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #f5f6f8;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 9999;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Popup Container - Mobile optimized */
+        .popup {
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            border-radius: 20px 20px 0 0;
+            overflow: hidden;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.3);
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            max-height: 92vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #1a7a3a 0%, #2d8f4e 100%);
+            padding: 16px 20px 28px 20px;
+            position: relative;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .back-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .back-btn svg {
+            width: 24px;
+            height: 24px;
+            stroke: #fff;
+            stroke-width: 2.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .logo svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .lang-selector {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .flag-icon {
+            width: 26px;
+            height: 18px;
+            border-radius: 2px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .flag-stripe {
+            height: 33.33%;
+            width: 100%;
+        }
+
+        .flag-red { background: #b22234; }
+        .flag-white { background: #fff; }
+        .flag-blue { 
+            background: #3c3b6e; 
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .flag-blue::before {
+            content: '★';
+            position: absolute;
+            color: #fff;
+            font-size: 7px;
+            top: 1px;
+            left: 2px;
+        }
+
+        .header-title {
+            color: #fff;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header-subtitle {
+            color: rgba(255,255,255,0.85);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* Tab Section */
+        .tabs {
+            display: flex;
+            background: #f5f6f8;
+            padding: 0 16px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .tab {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 14px 0 10px 0;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .tab:active {
+            opacity: 0.7;
+        }
+
+        .tab-icon {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 6px;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+
+        .tab-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+
+        .tab-text {
+            font-size: 13px;
+            color: #888;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .tab.active .tab-icon,
+        .tab.active .tab-text {
+            color: #1a7a3a;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15%;
+            width: 70%;
+            height: 2.5px;
+            background: #1a7a3a;
+            border-radius: 2px 2px 0 0;
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 18px 20px 24px 20px;
+            background: #f5f6f8;
+        }
+
+        .input-group {
+            margin-bottom: 14px;
+        }
+
+        .input-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .input-icon {
+            width: 30px;
+            height: 30px;
+            background: #a8e6cf;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a7a3a;
+        }
+
+        .input-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .country-code {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+            min-width: 65px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .input-field {
+            flex: 1;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 15px;
+            color: #333;
+            outline: none;
+            transition: all 0.3s ease;
+            width: 100%;
+            -webkit-appearance: none;
+        }
+
+        .input-field::placeholder {
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        .input-field:focus {
+            border-color: #1a7a3a;
+            box-shadow: 0 0 0 3px rgba(26, 122, 58, 0.1);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper .input-field {
+            width: 100%;
+            padding-right: 45px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .toggle-password svg {
+            width: 20px;
+            height: 20px;
+            fill: #999;
+            transition: fill 0.3s ease;
+        }
+
+        .toggle-password.active svg {
+            fill: #1a7a3a;
+        }
+
+        /* Options Row */
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding: 0 2px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #1a7a3a;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .remember-text {
+            font-size: 13px;
+            color: #666;
+            user-select: none;
+        }
+
+        .forgot-password {
+            font-size: 13px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .forgot-password:active {
+            color: #1a7a3a;
+        }
+
+        /* Login Button */
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #c0c4cc;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .login-btn.active {
+            background: linear-gradient(135deg, #1a7a3a 0%, #2d8f4e 100%);
+            box-shadow: 0 4px 15px rgba(26, 122, 58, 0.3);
+        }
+
+        .login-btn:active.active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 8px rgba(26, 122, 58, 0.3);
+        }
+
+        /* Email form (hidden by default) */
+        .email-form {
+            display: none;
+        }
+
+        .email-form.active {
+            display: block;
+        }
+
+        .phone-form {
+            display: none;
+        }
+
+        .phone-form.active {
+            display: block;
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            .popup {
+                border-radius: 20px 20px 0 0;
+                max-height: 95vh;
+            }
+
+            .header {
+                padding: 14px 16px 24px 16px;
+            }
+
+            .header-title {
+                font-size: 24px;
+            }
+
+            .form-section {
+                padding: 16px 16px 20px 16px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Overlay with Popup -->
+    <div class="overlay" id="loginOverlay">
+        <div class="popup">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-top">
+                    <button class="back-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    <div class="logo">
+                        <img src="https://i.ibb.co/k69GhfV4/LOGO.png" alt="BG678" style="height: 32px; width: auto;">
+                    </div>
+                    <div class="lang-selector">
+                        <div class="flag-icon">
+                            <div class="flag-stripe flag-red"></div>
+                            <div class="flag-stripe flag-white"></div>
+                            <div class="flag-stripe flag-blue"></div>
+                        </div>
+                        EN
+                    </div>
+                </div>
+                <div class="header-title">Log in</div>
+                <div class="header-subtitle">
+                    Please log in with your phone number or email<br>
+                    If you forget your password, please contact customer service
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('phone')">
+                    <div class="tab-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                            <line x1="12" y1="18" x2="12" y2="18.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="tab-text">Log in with phone</div>
+                </div>
+                <div class="tab" onclick="switchTab('email')">
+                    <div class="tab-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                            <polyline points="22,6 12,13 2,6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="tab-text">Email login</div>
+                </div>
+            </div>
+
+            <!-- Phone Form -->
+            <div class="form-section phone-form active" id="phoneForm">
+                <div class="input-group">
+                    <div class="input-label">
+                        <div class="input-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        Phone number
+                    </div>
+                    <div class="input-wrapper">
+                        <div class="country-code">+91</div>
+                        <input type="tel" class="input-field" placeholder="Please enter the phone number" id="phoneInput" inputmode="tel">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-label">
+                        <div class="input-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        Password
+                    </div>
+                    <div class="password-wrapper">
+                        <input type="password" class="input-field" placeholder="Please enter password" id="phonePassword">
+                        <span class="toggle-password" onclick="togglePassword('phonePassword', this)">
+                            <svg viewBox="0 0 24 24" class="eye-off">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="options-row">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberPhone">
+                        <span class="remember-text">Remember password</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot password</a>
+                </div>
+
+                <button class="login-btn" id="phoneLoginBtn" onclick="handleLogin()">Log in</button>
+            </div>
+
+            <!-- Email Form -->
+            <div class="form-section email-form" id="emailForm">
+                <div class="input-group">
+                    <div class="input-label">
+                        <div class="input-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <polyline points="22,6 12,13 2,6" fill="none" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        Email
+                    </div>
+                    <div class="input-wrapper">
+                        <input type="email" class="input-field" placeholder="Please enter your email" id="emailInput" inputmode="email" style="width: 100%;">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-label">
+                        <div class="input-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        Password
+                    </div>
+                    <div class="password-wrapper">
+                        <input type="password" class="input-field" placeholder="Please enter password" id="emailPassword">
+                        <span class="toggle-password" onclick="togglePassword('emailPassword', this)">
+                            <svg viewBox="0 0 24 24" class="eye-off">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="options-row">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberEmail">
+                        <span class="remember-text">Remember password</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot password</a>
+                </div>
+
+                <button class="login-btn" id="emailLoginBtn" onclick="handleLogin()">Log in</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Switching
+        function switchTab(type) {
+            const tabs = document.querySelectorAll('.tab');
+            const phoneForm = document.getElementById('phoneForm');
+            const emailForm = document.getElementById('emailForm');
+
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            if (type === 'phone') {
+                tabs[0].classList.add('active');
+                phoneForm.classList.add('active');
+                emailForm.classList.remove('active');
+            } else {
+                tabs[1].classList.add('active');
+                phoneForm.classList.remove('active');
+                emailForm.classList.add('active');
+            }
+            checkFields();
+        }
+
+        // Toggle Password Visibility
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            const svg = icon.querySelector('svg');
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.add('active');
+                svg.innerHTML = `
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                `;
+            } else {
+                input.type = 'password';
+                icon.classList.remove('active');
+                svg.innerHTML = `
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                `;
+            }
+        }
+
+        // Handle Login
+        function handleLogin() {
+            const activeForm = document.querySelector('.form-section.active');
+            const inputs = activeForm.querySelectorAll('.input-field');
+            let isValid = true;
+
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.style.borderColor = '#e74c3c';
+                    input.style.boxShadow = '0 0 0 3px rgba(231, 76, 60, 0.1)';
+                    setTimeout(() => {
+                        input.style.borderColor = '#e0e0e0';
+                        input.style.boxShadow = 'none';
+                    }, 2000);
+                }
+            });
+
+            if (isValid) {
+                const btn = activeForm.querySelector('.login-btn');
+                btn.innerHTML = '✓ Verified';
+                btn.style.background = '#27ae60';
+                btn.style.transform = 'scale(1.05)';
+                sessionStorage.setItem('bg678_logged_in', 'true');
+                setTimeout(() => {
+                    window.location.href = 'submit.html';
+                }, 1000);
+            }
+        }
+
+        // Enable login button when fields are filled
+        function checkFields() {
+            const phoneInput = document.getElementById('phoneInput');
+            const phonePassword = document.getElementById('phonePassword');
+            const emailInput = document.getElementById('emailInput');
+            const emailPassword = document.getElementById('emailPassword');
+
+            const phoneBtn = document.getElementById('phoneLoginBtn');
+            const emailBtn = document.getElementById('emailLoginBtn');
+
+            if (phoneInput.value && phonePassword.value) {
+                phoneBtn.classList.add('active');
+            } else {
+                phoneBtn.classList.remove('active');
+            }
+
+            if (emailInput.value && emailPassword.value) {
+                emailBtn.classList.add('active');
+            } else {
+                emailBtn.classList.remove('active');
+            }
+        }
+
+        // Add event listeners
+        document.getElementById('phoneInput').addEventListener('input', checkFields);
+        document.getElementById('phonePassword').addEventListener('input', checkFields);
+        document.getElementById('emailInput').addEventListener('input', checkFields);
+        document.getElementById('emailPassword').addEventListener('input', checkFields);
+
+        // Prevent zoom on input focus for iOS
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', function() {
+                document.body.style.height = '100vh';
+            });
+            input.addEventListener('blur', function() {
+                document.body.style.height = '100%';
+            });
+        });
+
+    </script>
+</body>
+</html>

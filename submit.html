@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BG678 - Submit Request</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="submit-header" style="display: flex; align-items: center; justify-content: center; gap: 12px; position: relative;">
+        <button onclick="window.location.href='index.html'" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; background: rgba(255,255,255,0.15); border: none; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 24 24" style="width: 22px; height: 22px; stroke: #fff; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round;">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+        </button>
+        <img src="https://i.ibb.co/k69GhfV4/LOGO.png" alt="BG678" class="submit-header-logo" style="margin-bottom: 0;">
+        <h1>Submit Your Request</h1>
+    </div>
+
+    <!-- Submit Tabs -->
+    <div class="submit-tabs">
+        <button class="submit-tab active" onclick="switchSubmitTab('deposit')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Deposit
+        </button>
+        <button class="submit-tab" onclick="switchSubmitTab('withdrawal')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Withdrawal
+        </button>
+        <button class="submit-tab" onclick="switchSubmitTab('other')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            Other
+        </button>
+    </div>
+
+    <!-- Deposit Form -->
+    <div class="submit-form active" id="formDeposit">
+        <div class="form-group">
+            <label class="form-label" for="depositUsername">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                ENTER USER NAME
+            </label>
+            <input type="text" class="form-input" id="depositUsername" placeholder="Enter your game username" autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="depositMobile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                ENTER MOBIL NUMBER
+            </label>
+            <input type="tel" class="form-input" id="depositMobile" placeholder="Enter your mobile number" inputmode="tel">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="depositEmail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                ENTER EMAIL ID
+            </label>
+            <input type="email" class="form-input" id="depositEmail" placeholder="Enter your email address" inputmode="email">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="depositAmount">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                DEPOSITE AMOUNT
+            </label>
+            <input type="text" class="form-input" id="depositAmount" placeholder="Enter deposit amount" inputmode="decimal">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="depositUtr">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                UTR NO.
+            </label>
+            <input type="text" class="form-input" id="depositUtr" placeholder="Enter UTR / transaction reference number" autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label class="form-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                UPLOAD IMAG OF PAYMENT
+            </label>
+            <div class="file-upload" data-for="depositPaymentImg">
+                <svg class="file-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <div class="file-upload-text"><strong>Tap to upload</strong> payment screenshot</div>
+                <input type="file" id="depositPaymentImg" accept="image/*" capture="environment">
+            </div>
+            <div class="file-preview" id="depositPreview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span class="file-preview-name" id="depositPreviewName"></span>
+                <button class="file-preview-remove" id="depositPreviewRemove">&times;</button>
+            </div>
+        </div>
+        <div class="slide-submit" id="slideDeposit" onclick="">
+            <div class="slide-submit-fill" id="slideDepositFill"></div>
+            <span class="slide-submit-text">Slide to Submit</span>
+            <div class="slide-submit-thumb" id="slideDepositThumb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                <div class="thumb-spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdrawal Form -->
+    <div class="submit-form" id="formWithdrawal">
+        <div class="form-group">
+            <label class="form-label" for="withdrawUsername">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                ENTER USER NAME
+            </label>
+            <input type="text" class="form-input" id="withdrawUsername" placeholder="Enter your game username" autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="withdrawMobile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                ENTER MOBIL NUMBER
+            </label>
+            <input type="tel" class="form-input" id="withdrawMobile" placeholder="Enter your mobile number" inputmode="tel">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="withdrawEmail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                ENTER EMAIL ID
+            </label>
+            <input type="email" class="form-input" id="withdrawEmail" placeholder="Enter your email address" inputmode="email">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="withdrawDepositAmount">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                DEPOSITE AMOUNT
+            </label>
+            <input type="text" class="form-input" id="withdrawDepositAmount" placeholder="Enter your total deposit amount" inputmode="decimal">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="withdrawAmount">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                ENTER WITHDRWAL AMOUNT
+            </label>
+            <input type="text" class="form-input" id="withdrawAmount" placeholder="Enter withdrawal amount" inputmode="decimal">
+        </div>
+        <div class="form-group">
+            <label class="form-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                UPLOAD WITHDRWAL ISSUE IMAGE
+            </label>
+            <div class="file-upload" data-for="withdrawalIssueImg">
+                <svg class="file-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <div class="file-upload-text"><strong>Tap to upload</strong> withdrawal issue screenshot</div>
+                <input type="file" id="withdrawalIssueImg" accept="image/*" capture="environment">
+            </div>
+            <div class="file-preview" id="withdrawalPreview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span class="file-preview-name" id="withdrawalPreviewName"></span>
+                <button class="file-preview-remove" id="withdrawalPreviewRemove">&times;</button>
+            </div>
+        </div>
+        <div class="slide-submit" id="slideWithdrawal" onclick="">
+            <div class="slide-submit-fill" id="slideWithdrawalFill"></div>
+            <span class="slide-submit-text">Slide to Submit</span>
+            <div class="slide-submit-thumb" id="slideWithdrawalThumb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                <div class="thumb-spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Other Problem Form -->
+    <div class="submit-form" id="formOther">
+        <div class="form-group">
+            <label class="form-label" for="otherUsername">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                ENTER USER NAME
+            </label>
+            <input type="text" class="form-input" id="otherUsername" placeholder="Enter your game username" autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="otherMobile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                ENTER MOBIL NUMBER
+            </label>
+            <input type="tel" class="form-input" id="otherMobile" placeholder="Enter your mobile number" inputmode="tel">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="otherEmail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                ENTER EMAIL ID
+            </label>
+            <input type="email" class="form-input" id="otherEmail" placeholder="Enter your email address" inputmode="email">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="otherIssue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                WRITE ISSUE
+            </label>
+            <textarea class="form-textarea" id="otherIssue" placeholder="Describe your issue in detail"></textarea>
+        </div>
+        <div class="form-group">
+            <label class="form-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                UPLOAD ISSUE IMAGE
+            </label>
+            <div class="file-upload" data-for="otherIssueImg">
+                <svg class="file-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <div class="file-upload-text"><strong>Tap to upload</strong> issue screenshot</div>
+                <input type="file" id="otherIssueImg" accept="image/*" capture="environment">
+            </div>
+            <div class="file-preview" id="otherPreview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span class="file-preview-name" id="otherPreviewName"></span>
+                <button class="file-preview-remove" id="otherPreviewRemove">&times;</button>
+            </div>
+        </div>
+        <div class="slide-submit" id="slideOther" onclick="">
+            <div class="slide-submit-fill" id="slideOtherFill"></div>
+            <span class="slide-submit-text">Slide to Submit</span>
+            <div class="slide-submit-thumb" id="slideOtherThumb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                <div class="thumb-spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Popup -->
+    <div class="success-popup" id="successPopup">
+        <div class="success-popup-content">
+            <div class="success-check">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" stroke="currentColor"/></svg>
+            </div>
+            <h2>Request Submitted!</h2>
+            <p>Your request has been submitted successfully. Our support team will review your issue and get back to you within 24 hours. Thank you for your patience.</p>
+            <button class="btn-primary" onclick="closeSuccessPopup()">Done</button>
+        </div>
+    </div>
+
+    <div class="site-footer" style="max-width: 480px; margin: 0 auto; padding-top: 0;">
+        Made with <span style="color: #e74c3c;">&hearts;</span> by BG678 Official Support Team<br>
+        &copy; 2026 BG678. All rights reserved.
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
